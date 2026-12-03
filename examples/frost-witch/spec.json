@@ -1,0 +1,4 @@
+{"name":"Frost Witch","slug":"frost-witch","style":"Kart oyunu, cel-shaded chibi","summary":"Buz elementli genç cadı, sivri şapka, kristal asa",
+"height_m":1.2,"head_heights":3,
+"palette":{"skin":"#f3d2bd","hair":"#cfe6ff","robe":"#2f4b8f","robe_trim":"#9fd4ff","hat":"#1f2f5c","crystal":"#7fe3ff","wood":"#6b4a2e","boot":"#22252e"},
+"render":{"style":"toon","outline":true}}

@@ -1,0 +1,10 @@
+{
+  "name": "Ember Knight",
+  "slug": "ember-knight",
+  "style": "Kart oyunu, cel-shaded stilize 3D",
+  "summary": "Alev elementli genç şövalye, kırmızı pelerin, tek elli kılıç",
+  "height_m": 1.8,
+  "head_heights": 6.5,
+  "palette": { "armor": "#9aa3b2", "armor_dark": "#5b6373", "cape": "#b3261e", "cape_inner": "#6e1410", "skin": "#e8b48f", "hair": "#2b1d16", "gold": "#d8a531", "ember": "#ff7a1a", "leather": "#5a3b25" },
+  "render": { "style": "toon", "outline": true, "background": "#eceef1" }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "character-blender-model-marketplace",
+  "owner": { "name": "tolga" },
+  "plugins": [
+    {
+      "name": "character-blender-model",
+      "source": "./",
+      "description": "Turnaround profillerinden Blender'da 3D karakter modeli kurar ve dışa aktarır."
+    }
+  ]
+}
