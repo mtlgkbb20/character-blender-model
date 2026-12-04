@@ -3,6 +3,7 @@
 
     python3 run_blender.py --dir turnarounds/ember-knight [--rig] [--no-render] [--engine eevee]
     python3 run_blender.py --check          # only report which Blender was found
+    python3 run_blender.py --showcase --dir turnarounds/ember-knight   # 10 s video of the finished model
 
 Blender lookup order: BLENDER_PATH env var, `blender` on PATH, the usual install folders
 on Windows / macOS / Linux (Steam, snap, flatpak). As a last resort a Python that can
@@ -18,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / 'blender_build.py'
+SHOWCASE = HERE / 'blender_showcase.py'
 
 
 def _version_key(p):
@@ -78,11 +80,15 @@ def main():
             print('Blender bulunamadi.')
             sys.exit(2)
         return
+    script = BUILD
+    if '--showcase' in args:
+        args = [x for x in args if x != '--showcase']
+        script = SHOWCASE
     if blender:
         cmd = blender + ['--background', '--factory-startup', '--python-exit-code', '1',
-                         '--python', str(BUILD), '--'] + args
+                         '--python', str(script), '--'] + args
     elif bpy_py:
-        cmd = [bpy_py, str(BUILD)] + args
+        cmd = [bpy_py, str(script)] + args
     else:
         print('HATA: Blender bulunamadi.\n'
               '  - https://www.blender.org/download/ adresinden Blender 4.2 veya ustunu kur (ucretsiz), ya da\n'

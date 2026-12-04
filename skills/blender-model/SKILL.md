@@ -64,7 +64,7 @@ Klasörde beklenenler (character-turnaround çıktısı):
 - **Detay**: "Profillere birebir sadık (aynı stilize blockout)" / "Biraz daha detaylı ve
   yumuşak (subdivision, ek detaylar)".
 
-Kullanıcı "sen seç" derse: amaç oyun motoru, rig evet, detay birebir.
+Kullanıcı "sen seç" derse: amaç oyun motoru, rig evet, detay birebir. Video için rig gerekir; kullanıcı açıkça hayır demedikçe rig ekle.
 
 ## 4. Alt ajana devret
 
@@ -75,7 +75,36 @@ Kullanıcı "sen seç" derse: amaç oyun motoru, rig evet, detay birebir.
 - cevaplar: amaç, rig (evet/hayır), detay seviyesi,
 - kullanıcının özel istekleri (ör. "kılıcı ayrı obje yap", "pelerini kalınlaştır").
 
-## 5. Sonucu bildir
+## 5. Tanıtım videosu (her zaman)
+
+Model bitince 10 saniyelik tanıtım videosunu üret (kullanıcı istemediğini söylemedikçe):
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/run_blender.py" --showcase --dir "<karakter klasörü>"
+```
+
+Video, model `.blend`'inden 24 fps, 240 kare olarak Blender'da render edilir:
+
+| Saniye | Bölüm |
+|---|---|
+| 0.0 - 2.8 | **Karttan çağırma**: kart büyü çemberinden yükselir, kameraya döner, ışık sütunu, karakter sütundan büyüyerek çıkar |
+| 2.8 - 4.5 | **Bekleme**: nefes alma, etrafa bakma |
+| 4.5 - 7.0 | **Saldırı**: hazırlık, ileri atılma, enerji kesiği, darbe dalgası, kamera sarsıntısı |
+| 7.0 - 10.0 | **Yok olma**: kırmızı darbe parlaması, sendeleme, çöküş, parçaların kıvılcımlarla dağılması |
+
+Kart tasarımı plugin'e özgüdür (koyu çerçeve, altın kenar, karakterin ön profili, adı); efekt rengi
+paletteki en canlı renktir (`--color "#hex"` ile değiştirilebilir). Rig yoksa da çalışır ama kollar
+ve bacaklar hareket etmez; en iyi sonuç için modeli `--rig` ile kur.
+
+Önce birkaç kareyi önizleme olarak alıp `Read` ile bak (hızlı):
+`--frames 30,58,90,136,176,216` → `blender/preview/<slug>_fNNN.png`. Kart, karakter ve efektler
+kadrajdaysa tam videoyu al. Süre: CPU'da Cycles ile kare başına ~2-5 sn (toplam 8-20 dk);
+GPU'su olan makinede `--engine eevee` çok daha hızlıdır. Uzun sürebileceğini kullanıcıya söyle,
+komutu arka planda çalıştır ve bitmesini bekle. Daha hızlı için `--width 640 --height 360 --samples 8`.
+
+Çıktı: `blender/<slug>_showcase.mp4` (H.264, 960x540) ve animasyonlu sahne `blender/<slug>_showcase.blend`.
+
+## 6. Sonucu bildir
 
 Alt ajan bitince `<klasör>/blender/renders/<slug>_compare.png` dosyasını `Read` ile
 kendin de aç (üst satır: referans profiller, alt satır: Blender modeli, aynı açı ve
@@ -88,6 +117,8 @@ Kullanıcıya ver:
   arka (Ctrl+Numpad 1) ve üst (Numpad 7) görünümlerde modelin arkasında görünür,
   beş açının kamerası da sahnededir.
 - `blender/<slug>.glb` (oyun motorları, web), `.fbx` (Unity/Unreal), `.obj` (+`.mtl`)
+- `blender/<slug>_showcase.mp4`: 10 saniyelik video (çağırma, bekleme, saldırı, yok olma); videoyu
+  kullanıcıya dosya yoluyla birlikte mutlaka göster,
 - `blender/renders/<slug>_compare.png` ve açı başına render'lar,
 - alt ajanın bildirdiği parça sayısı, ölçüler ve bilinen sınırlar.
 

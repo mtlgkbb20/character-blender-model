@@ -1,9 +1,22 @@
 {
   "name": "character-blender-model",
   "displayName": "Character Blender Model",
-  "version": "0.1.0",
-  "description": "character-turnaround plugin'inin ürettiği profillerden (ön, yan, arka, arka profil, üst) karakterin 3D modelini Blender'da kurar; .blend, .glb, .fbx ve .obj olarak dışa aktarır, istenirse rig ekler. Ücretsizdir, Blender yeterli.",
-  "author": { "name": "tolga" },
+  "version": "0.2.0",
+  "description": "character-turnaround plugin'inin ürettiği profillerden (ön, yan, arka, arka profil, üst) karakterin 3D modelini Blender'da kurar; .blend, .glb, .fbx ve .obj olarak dışa aktarır, istenirse rig ekler ve karttan çağırma, bekleme, saldırı ve yok olma efektli 10 saniyelik bir tanıtım videosu üretir. Ücretsizdir, Blender yeterli.",
+  "author": {
+    "name": "tolga"
+  },
   "license": "MIT",
-  "keywords": ["blender", "3d", "character", "turnaround", "bpy", "glb", "fbx", "rig", "card-game"]
+  "keywords": [
+    "blender",
+    "3d",
+    "character",
+    "turnaround",
+    "bpy",
+    "glb",
+    "fbx",
+    "rig",
+    "card-game",
+    "animation"
+  ]
 }

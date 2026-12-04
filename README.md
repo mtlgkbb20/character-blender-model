@@ -8,6 +8,7 @@ kurar ve dışa aktarır:
 - `.glb` (Godot, web, Unity/Unreal eklentileriyle), `.fbx` (Unity/Unreal), `.obj` + `.mtl`
 - İsteğe bağlı **rig**: 18 kemikli basit humanoid iskelet, parçalar kemiklere bağlı (poz verilebilir, animasyon yapılabilir)
 - Aynı beş açıdan render ve **referansla karşılaştırma sayfası** (üst satır profil, alt satır Blender)
+- **10 saniyelik tanıtım videosu** (`.mp4`): karttan çağırma, bekleme, saldırı ve yok olma efektleri
 
 Tamamen ücretsiz: API anahtarı ya da ücretli servis yok. Model, Blender'ın Python API'si (bpy) ile
 prosedürel olarak yazılır ve Blender başsız çalıştırılır.
@@ -55,6 +56,23 @@ ya da sadece "bu karakterin Blender modelini yap" demen yeterli.
 `.blend` dosyasını açınca: Numpad 1 (ön), Numpad 3 (sağ/yan), Ctrl+Numpad 1 (arka) ve Numpad 7 (üst)
 görünümlerinde profil görselleri modelin arkasında yarı saydam durur; modeli elle düzenlemeye devam edebilirsin.
 
+## Tanıtım videosu
+
+Model kurulduktan sonra skill her seferinde 10 saniyelik bir video da üretir
+(`blender/<slug>_showcase.mp4`, 960x540, 24 fps):
+
+| Saniye | Bölüm |
+|---|---|
+| 0.0 - 2.8 | Karttan çağırma: kart büyü çemberinden yükselir, ışık sütunu, karakter sütundan çıkar |
+| 2.8 - 4.5 | Bekleme: nefes alma, etrafa bakma |
+| 4.5 - 7.0 | Saldırı: hazırlık, atılma, enerji kesiği, darbe dalgası, kamera sarsıntısı |
+| 7.0 - 10.0 | Yok olma: darbe, sendeleme, çöküş, parçaların kıvılcımlarla dağılması |
+
+Elle: `python3 scripts/run_blender.py --showcase --dir turnarounds/ember-knight`
+(`--engine eevee` GPU'da hızlı, `--color "#hex"` efekt rengi, `--frames 30,90,136` sadece önizleme kareleri,
+`--width/--height/--samples` kalite). Kart tasarımı plugin'e özgüdür; karakterin ön profili ve adı kartın üzerindedir.
+Kol ve bacak hareketleri için modelin `--rig` ile kurulmuş olması gerekir.
+
 ## Elle kullanım
 
 Klasörde `spec.json` ve `model.py` varken:
@@ -87,6 +105,7 @@ scripts/run_blender.py             Blender'ı bulur ve başsız çalıştırır 
 scripts/blender_build.py           Blender içinde: model.py'yi kurar, referans/kamera, export, render, karşılaştırma
 scripts/bhelpers.py                modelleme yardımcıları (H)
 scripts/rig.py                     humanoid armature ve parça-kemik bağlama
+scripts/blender_showcase.py        10 sn video: karttan çağırma, bekleme, saldırı, yok olma
 examples/ember-knight/             örnek: spec.json, model.py, referans profiller, Blender çıktıları
 examples/frost-witch/              örnek (chibi)
 ```
